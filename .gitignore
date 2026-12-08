@@ -1,0 +1,23 @@
+# Generated dependency and build output
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local/private tooling metadata
+.freebuff/
+.cloud-attachments/
+
+# Local environment files. No environment variables are currently required;
+# keep the example file if one is added later.
+.env
+.env.*
+!.env.example
+
+# Operating-system noise
+.DS_Store
+
+# Incomplete temporary video download in public/videos. The finished
+# git-atlas.mp4 is tracked as the real asset.
+*.tmp

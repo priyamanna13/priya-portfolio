@@ -1,0 +1,464 @@
+.featured-work {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #fafaf8;
+}
+
+.work-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The large title stays behind the deck. The deck covers it as it grows. */
+.work-stage__title {
+  position: absolute;
+  left: 5vw;
+  top: 12vh;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: rgba(14, 14, 12, 0.09);
+  font-size: clamp(4.5rem, 12.5vw, 11rem);
+  font-weight: 700;
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+}
+
+.work-deck {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.work-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(1400px, 94vw);
+  height: min(860px, 91svh);
+  overflow: hidden;
+  border: 1px solid rgba(14, 14, 12, 0.14);
+  border-radius: 3px;
+  background: #fcfcf9;
+  box-shadow:
+    0 52px 120px -58px rgba(14, 14, 12, 0.7),
+    0 2px 10px rgba(14, 14, 12, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  pointer-events: auto;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.work-card__media {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #0b0b0a;
+}
+
+.work-card__media > .group\/preview {
+  height: 100%;
+}
+
+.work-card__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.8vw, 24px);
+  padding: clamp(20px, 2vw, 26px);
+  background: #fcfcf9;
+}
+
+.work-card__index {
+  display: none;
+  position: absolute;
+  right: clamp(14px, 2.2vw, 32px);
+  bottom: clamp(6px, 1.2vh, 16px);
+  z-index: 0;
+  color: rgba(14, 14, 12, 0.06);
+  font-size: clamp(10rem, 18vw, 18rem);
+  font-weight: 700;
+  line-height: 0.7;
+  letter-spacing: -0.08em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.work-card__intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 0.9vw, 12px);
+  min-width: 0;
+}
+
+.work-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  color: #5f5f56;
+  font-size: clamp(10.5px, 0.84vw, 11.5px);
+  line-height: 1.55;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.work-card__number {
+  color: #0e0e0c;
+  font-size: 1.12em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+}
+
+.work-card__tags {
+  display: inline;
+}
+
+.work-card__title {
+  max-width: 18ch;
+  margin: 0;
+  color: #0e0e0c;
+  font-size: clamp(2.15rem, 3.4vw, 3.4rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.work-card__title a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.3s ease;
+}
+
+.work-card__title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(14, 14, 12, 0.35);
+}
+
+.work-card__tagline {
+  max-width: 34ch;
+  margin: 0;
+  color: #292924;
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 1.8vw, 1.8rem);
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.work-card__summary {
+  max-width: 68ch;
+  margin: 0;
+  color: #52524a;
+  font-size: clamp(1rem, 1.18vw, 1.1rem);
+  line-height: 1.55;
+}
+
+.work-card__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.work-card__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 12px 20px;
+  border: 1px solid rgba(14, 14, 12, 0.26);
+  border-radius: 999px;
+  background: rgba(252, 252, 249, 0.68);
+  color: #0e0e0c;
+  font-size: clamp(10.5px, 0.8vw, 11px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.work-card__action:hover {
+  border-color: #0e0e0c;
+  background: #0e0e0c;
+  color: #fafaf8;
+}
+
+.work-card__action--primary {
+  border-color: #0e0e0c;
+  background: #0e0e0c;
+  color: #fafaf8;
+  padding-inline: 22px;
+}
+
+.work-card__action--primary:hover {
+  border-color: #2e2e28;
+  background: #2e2e28;
+  color: #fafaf8;
+}
+
+.work-card__action-arrow {
+  font-size: 0.9em;
+  line-height: 1;
+  opacity: 0.55;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.work-card__action:hover .work-card__action-arrow {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.work-card__action--primary:hover .work-card__action-arrow {
+  transform: translateX(2px);
+}
+
+.work-card__action:focus-visible,
+.work-card__title a:focus-visible {
+  outline: 2px solid #0e0e0c;
+  outline-offset: 4px;
+}
+
+/* Landscape projects keep the wide preview above an editorial caption row. */
+.work-card--landscape .work-card__media {
+  flex: 1 1 auto;
+}
+
+.work-card--landscape .work-card__body {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+  align-items: end;
+  gap: clamp(24px, 3.6vw, 56px);
+  border-top: 1px solid #e3e3db;
+}
+
+.work-card--landscape .work-card__actions {
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding-bottom: 2px;
+}
+
+/* GitAtlas is recorded with a wide app window inside a vertical frame. A 3:1
+   crop removes the black surround and lets the real interface fill the media. */
+.work-card--gitatlas .work-card__media {
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+}
+
+.work-card--gitatlas .work-card__body {
+  flex: 1 1 auto;
+}
+
+/* Portrait projects use a tall media plate and a wider editorial side panel.
+   Sizing the plate to the artwork keeps the phone/illustration large. */
+.work-card--portrait {
+  display: grid;
+  grid-template-columns: minmax(320px, 500px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.work-card--portrait .work-card__media {
+  height: 100%;
+}
+
+.work-card--portrait .work-card__body {
+  justify-content: flex-start;
+  border-left: 1px solid #e3e3db;
+  padding: clamp(24px, 2.4vw, 34px);
+}
+
+.work-card--portrait .work-card__intro {
+  gap: clamp(10px, 1.1vw, 16px);
+}
+
+.work-card--portrait .work-card__title {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 3.3vw, 3.5rem);
+}
+
+.work-card--portrait .work-card__tagline {
+  max-width: 27ch;
+}
+
+.work-card--portrait .work-card__summary {
+  max-width: 58ch;
+}
+
+.work-card--portrait .work-card__actions {
+  justify-content: flex-start;
+  margin-top: clamp(18px, 2.4vh, 26px);
+}
+
+.work-card--portrait .work-card__index {
+  display: block;
+}
+
+@media (max-width: 1099px) {
+  .work-card--landscape .work-card__body {
+    grid-template-columns: minmax(0, 1.45fr) minmax(230px, 0.55fr);
+    gap: 28px;
+  }
+
+  .work-card__action {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 899px) {
+  .work-stage__title {
+    top: 11vh;
+    left: 5vw;
+    font-size: clamp(4rem, 16vw, 8rem);
+  }
+
+  .work-card {
+    width: min(1400px, 94vw);
+    height: min(840px, 90svh);
+  }
+
+  .work-card--landscape .work-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .work-card--landscape .work-card__actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 4px;
+    padding-bottom: 0;
+  }
+
+  .work-card--gitatlas .work-card__body {
+    justify-content: center;
+  }
+
+  .work-card--portrait {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work-card--portrait .work-card__media {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 30svh;
+  }
+
+  .work-card--portrait .work-card__body {
+    justify-content: flex-start;
+    border-top: 1px solid #e3e3db;
+    border-left: 0;
+    padding: 20px;
+  }
+
+  .work-card--portrait .work-card__actions {
+    margin-top: 4px;
+  }
+
+  .work-card--portrait .work-card__index {
+    display: none;
+  }
+
+  .work-card__body {
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .work-card__title {
+    max-width: 20ch;
+    font-size: clamp(2rem, 5.4vw, 2.7rem);
+  }
+
+  .work-card__tagline {
+    max-width: 38ch;
+    font-size: clamp(1.2rem, 2.7vw, 1.5rem);
+  }
+
+  .work-card__summary {
+    max-width: 66ch;
+    font-size: clamp(0.94rem, 2.25vw, 1rem);
+    line-height: 1.58;
+  }
+}
+
+@media (max-width: 699px) {
+  .work-card--gitatlas .work-card__body {
+    justify-content: center;
+  }
+
+  .work-card__meta {
+    gap: 6px 10px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .work-card__title {
+    font-size: clamp(1.95rem, 8.5vw, 2.35rem);
+  }
+
+  .work-card__tagline {
+    font-size: clamp(1.2rem, 5.2vw, 1.35rem);
+  }
+
+  .work-card__summary {
+    font-size: 15.2px;
+    line-height: 1.55;
+  }
+
+  .work-card__actions {
+    gap: 7px;
+  }
+
+  .work-card__action {
+    min-height: 42px;
+    padding: 11px;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .work-card__action--primary {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card {
+    will-change: auto;
+  }
+}
